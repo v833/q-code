@@ -1,0 +1,89 @@
+name: 功能需求
+description: 提议一项功能，说明使用场景和验收方法。
+title: "[领域] 功能名称：一句话说明交付结果"
+labels: ["type/feature"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        请把标题中的「领域」换成 TUI、CLI、Eval 等模块名。填写示例见[功能 Issue 标准 #34](https://github.com/v833/q-code/issues/34)。
+  - type: input
+    id: labels
+    attributes:
+      label: 标签建议
+      description: 从[仓库标签](https://github.com/v833/q-code/labels)中选择领域和优先级，有依赖时补充依赖标签。
+      placeholder: "area/cli, priority/P1, type/feature"
+    validations:
+      required: true
+  - type: textarea
+    id: background
+    attributes:
+      label: 背景
+      description: 描述一次实际遇到的问题。现在怎么做，在哪一步遇到困难，有什么影响？
+    validations:
+      required: true
+  - type: input
+    id: goal
+    attributes:
+      label: 目标
+      description: 用一句话说明交付后用户能做到什么，以及必须满足的约束。
+    validations:
+      required: true
+  - type: textarea
+    id: stories
+    attributes:
+      label: 用户故事
+      description: 至少写三条，说明谁在什么场景下需要这个功能。
+      placeholder: "作为……，我希望……，以便……。"
+    validations:
+      required: true
+  - type: textarea
+    id: requirements
+    attributes:
+      label: 详细需求
+      description: 按子功能列出预期行为，包括相关命令或接口、默认值、错误处理与兼容要求。
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: 输出样例
+      description: 涉及 CLI、报告、配置、JSON、Markdown 或 TUI 表格时，请给出一个样例。
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: 验收标准
+      description: 用 Markdown 任务列表写出可验证的结果，覆盖正常、失败和配置或兼容场景，以及文档和测试。
+      placeholder: |
+        - [ ] 运行 `q-code doctor --json`，输出能被 `jq` 解析。
+        - [ ] 模型探测超过 10 秒时，报告显示超时。
+    validations:
+      required: true
+  - type: textarea
+    id: tests
+    attributes:
+      label: 测试方案
+      description: 列出要新增或修改的测试、覆盖的场景和手动验证步骤。涉及异步或外部服务时，说明如何稳定复现。
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: 不在本期范围
+      description: 哪些相关需求留到后续处理？
+    validations:
+      required: true
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: 依赖 / 风险
+      description: 列出依赖的 issue 或模块，以及对现有行为、安全、成本或平台兼容性的影响。没有已知依赖或风险时写「无」。
+    validations:
+      required: true
+  - type: textarea
+    id: effort
+    attributes:
+      label: 工作量评估
+      description: 按人日粗估实现、测试和文档的工作量并给出合计。超过 8–10 人日时，说明可以如何拆成子 issue。
+    validations:
+      required: true

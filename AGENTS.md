@@ -212,3 +212,5 @@ pnpm changelog              # 手动从 git tag / conventional commit 生成 CHA
 - pre-commit hook 由 `simple-git-hooks` 安装，默认执行 `pnpm precommit`。
 - 只有在用户明确要求时才跳过 hook 或执行提交。
 - 发现值得提issue的想法时，可以直接提到github issue中
+- 提功能需求时使用[功能需求表单](https://github.com/v833/q-code/issues/new?template=feature.yml)，按[功能 Issue 标准 #34](https://github.com/v833/q-code/issues/34)填写。
+- 评审功能需求时，如缺少背景、详细需求、验收标准或测试方案，先请提出者补齐。预计超过 8–10 人日的需求优先拆成子 issue。
